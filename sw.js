@@ -1,5 +1,5 @@
 'use strict';
-const active='dawah-library-static-6edd439feaae414d',saved='dawah-library-saved-v2';
+const active='dawah-library-static-965820eae8d807d3',saved='dawah-library-saved-v2';
 const base=new URL(self.registration.scope);const path=(x)=>new URL(x,base).href;
 const shell=['./','index.html','search.html','favorites.html','catalog.json','manifest.webmanifest','assets/style.css','assets/library.css','assets/fonts.css','assets/early-bayan.js','assets/bayan-library.js','assets/bayan-library-normalize.js','assets/search-worker.js','icons/icon-192.png','icons/icon-512.png'].map(path);
 self.addEventListener('install',e=>e.waitUntil(caches.open(active).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
