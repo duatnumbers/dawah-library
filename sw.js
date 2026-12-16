@@ -1,4 +1,4 @@
-const version='library-0afa133cd7444624';
+const version='library-0530e3830f07d28c';
 const shell=['./','./catalog.json','./assets/style.css','./assets/app.js','./assets/early.js','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./manifest.webmanifest'];
 const saved='library-saved-articles';
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
