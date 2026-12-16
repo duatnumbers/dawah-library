@@ -1,0 +1,1 @@
+try{const p=JSON.parse(localStorage.getItem('library-prefs')||'{}');document.documentElement.dataset.theme=p.theme==='dark'?'dark':'light';document.documentElement.dataset.font=['naskh','sans','classic'].includes(p.font)?p.font:'naskh';if(Number.isFinite(p.size))document.documentElement.style.setProperty('--read-size',Math.max(15,Math.min(36,p.size))+'px')}catch{}
