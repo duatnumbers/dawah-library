@@ -1,0 +1,1 @@
+try{const p=JSON.parse(localStorage.getItem('library-prefs')||'{}'),r=document.documentElement;r.dataset.theme=p.theme==='dark'?'dark':'light';if(Number.isFinite(p.size))r.style.setProperty('--reading',Math.max(15,Math.min(36,p.size))+'px')}catch{}

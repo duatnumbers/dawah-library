@@ -1,8 +1,17 @@
-const version='library-7dbefb5dc9a06def';
-const shell=['./','./catalog.json','./assets/style.css','./assets/app.js','./assets/early.js','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./manifest.webmanifest'];
-const saved='library-saved-articles';
-self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('library-')&&k!==version&&k!==saved).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{let r=e.request,u=new URL(r.url);let base=new URL(self.registration.scope);if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return;
-if(r.mode==='navigate'){e.respondWith(fetch(r).catch(async()=>await caches.match(r,{ignoreSearch:true})||new Response('<!doctype html><meta charset=utf-8><html lang=ar dir=rtl><h1>هذه المادة غير محفوظة</h1><p>اتصل بالإنترنت لفتحها، أو عُد إلى فهرس المكتبة.</p><a href="'+base.pathname+'">العودة إلى المكتبة</a>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}})));return;}
-e.respondWith(caches.open(version).then(async c=>await c.match(r)||fetch(r).then(res=>{if(res.ok&&(!u.pathname.includes('/posts/')))c.put(r,res.clone());return res})));});
+'use strict';
+const active='dawah-library-static-dfeff874a27fe6fe',saved='dawah-library-saved-v2';
+const base=new URL(self.registration.scope);const path=(x)=>new URL(x,base).href;
+const shell=['./','index.html','search.html','favorites.html','catalog.json','manifest.webmanifest','assets/style.css','assets/library.css','assets/fonts.css','assets/early-bayan.js','assets/bayan-library.js','assets/bayan-library-normalize.js','assets/search-worker.js','icons/icon-192.png','icons/icon-512.png'].map(path);
+self.addEventListener('install',e=>e.waitUntil(caches.open(active).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dawah-library-static-')&&k!==active||k==='library-saved-articles'||/^library-[a-f0-9]{16}$/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return;
+ if(r.mode==='navigate'){
+   e.respondWith(fetch(r).catch(async()=>{
+    const c=await caches.open(active), item=await c.match(r,{ignoreSearch:true});if(item)return item;
+    if(u.pathname.includes('/posts/')){const j=(await c.match(path('catalog.json')));if(j){const ids=(await j.json()).items;if(ids.some(x=>u.pathname.endsWith('/'+x.id+'.html'))){const downloaded=await caches.open(saved);const copy=await downloaded.match(r,{ignoreSearch:true});if(copy)return copy;}}}
+    if(u.pathname.includes('/sections/')||u.pathname.includes('/topics/')){const downloaded=await caches.open(saved);const copy=await downloaded.match(r,{ignoreSearch:true});if(copy)return copy;}
+    return new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><h1>هذه الصفحة غير محفوظة</h1><p>اتصل بالإنترنت لفتحها.</p><a href="'+base.pathname+'">العودة إلى فهرس المكتبة</a></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
+   }));return;
+ }
+ e.respondWith(caches.open(active).then(async c=>{const hit=await c.match(r);if(hit)return hit;return fetch(r).then(res=>{if(res.ok&&!u.pathname.includes('/posts/'))c.put(r,res.clone()).catch(()=>{});return res;})}));
+});

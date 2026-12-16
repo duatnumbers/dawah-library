@@ -1,0 +1,6 @@
+const strip=/[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06e4\u06e7-\u06ed]/u;
+const fold=c=>(/[أإآٱ]/.test(c)?'ا':/[ىي]/.test(c)?'ي':c==='ؤ'?'و':c==='ئ'?'ي':c==='ة'?'ه':/[٠-٩]/.test(c)?String(c.charCodeAt(0)-1632):/[۰-۹]/.test(c)?String(c.charCodeAt(0)-1776):c.toLowerCase());
+const norm=(s)=>s.replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06e4\u06e7-\u06ed]/gu,'').replace(/[أإآٱىيؤئة٠-٩۰-۹]/gu,fold).toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,' ').trim();
+const mapNorm=(s)=>{let n='',m=[],end=[];for(let i=0;i<s.length;){const c=String.fromCodePoint(s.codePointAt(i)),len=c.length;if(strip.test(c)){if(end.length)end[end.length-1]=i+len}else{let k=fold(c);if(!/[\p{Letter}\p{Number}]/u.test(k))k=' ';if(k!==' '||!n.endsWith(' ')){n+=k;for(let j=0;j<k.length;j++){m.push(i);end.push(i+len)}}else if(end.length)end[end.length-1]=i+len}i+=len}return {n,m,end}};
+const termsFor=(q)=>{const phrases=[...q.matchAll(/"([^"]+)"|«([^»]+)»/g)].map(m=>norm(m[1]||m[2])).filter(Boolean);return [...new Set([...phrases,...norm(q.replace(/"[^"]+"|«[^»]+»/g,' ')).split(' ').filter(Boolean)])].slice(0,16)};
+const findAt=(str,term)=>{let at=str.indexOf(term);while(at>=0){let end=at+term.length;if((at===0||str[at-1]===' ')&&(end===str.length||str[end]===' '))return at;at=str.indexOf(term,at+1)}return -1};
