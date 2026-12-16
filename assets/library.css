@@ -2,3 +2,12 @@
 @media(max-width:640px){.sect-head h1{font-size:19px}.search-filters .iconbtn{max-width:min(69vw,260px)}.search-filters label{max-width:100%}}
 @media print{.print-hide{display:none!important}.abody .duplicate-title{display:inline}.abody .original{white-space:pre-wrap}#content .abody h3{display:block}}
 @media(max-width:720px){.toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 0;gap:5px;overflow:visible}.toolbar .sep{display:none}.toolbar .iconbtn{width:100%;min-width:0;height:38px;padding:0 3px;overflow:visible}}
+.artmeta .date-display{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Distinguish consulted questions from sourced answers using text labels and color. */
+.qa-question,.qa-answer{position:relative;margin:.55rem 0 1rem;padding:12px 14px;border:1px solid;border-inline-start-width:4px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+.qa-question{background:#fbf1dc;border-color:#dcba77;color:#503611}.qa-answer{background:#e9f5ed;border-color:#7bb59a;color:#173d2b}
+.qa-question::before,.qa-answer::before{content:attr(data-label);display:table;white-space:normal;padding:1px 10px;border-radius:99px;margin-bottom:.35rem;font:700 .72em/1.9 "Noto Kufi Arabic",sans-serif}
+.qa-question::before{background:#f0dbaa;color:#503611}.qa-answer::before{background:#c8e6d4;color:#173d2b}
+[data-theme=dark] .qa-question{background:#332716;border-color:#b59454;color:#fff0ce}[data-theme=dark] .qa-answer{background:#172d24;border-color:#62a889;color:#e2f7e8}
+@media print{.qa-question,.qa-answer{margin:.4rem 0 .8rem}.qa-question::before,.qa-answer::before{break-after:avoid}}
+.qa-related .related-reply{display:inline-block;margin-top:.6rem;font-size:.82em;font-weight:700;text-decoration:underline}.qa-related .original{color:inherit}.related-question{margin:1em 0 0;font-size:.9em}.related-question a{text-decoration:underline}
