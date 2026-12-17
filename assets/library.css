@@ -11,3 +11,8 @@
 [data-theme=dark] .qa-question{background:#332716;border-color:#b59454;color:#fff0ce}[data-theme=dark] .qa-answer{background:#172d24;border-color:#62a889;color:#e2f7e8}
 @media print{.qa-question,.qa-answer{margin:.4rem 0 .8rem}.qa-question::before,.qa-answer::before{break-after:avoid}}
 .qa-related .related-reply{display:inline-block;margin-top:.6rem;font-size:.82em;font-weight:700;text-decoration:underline}.qa-related .original{color:inherit}.related-question{margin:1em 0 0;font-size:.9em}.related-question a{text-decoration:underline}
+.qa-asker{display:inline-flex;align-items:baseline;gap:.4rem;margin:.1rem 0 .5rem;padding:3px 12px;border-radius:99px;background:#f6ecd8;border:1px solid #e3cfa5;color:#6b4c1c;font-size:.82em}
+.qa-asker span{opacity:.72;font-size:.92em}
+.qa-asker bdi{font-weight:700}
+[data-theme=dark] .qa-asker{background:#2c2314;border-color:#8a6f3d;color:#f0dcae}
+@media print{.qa-asker{background:none;border-color:#c9c9c9;color:#000}}
