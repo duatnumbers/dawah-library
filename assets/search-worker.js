@@ -3,7 +3,7 @@ importScripts('bayan-library-normalize.js');
 let data=null, raw=null, folded=null;
 const meta=fetch('../catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data=d;data.items.forEach(i=>i.nt=norm(i.t));return d});
 let bodies;
-const ensureBodies=()=>bodies??=fetch('../search.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{raw=d;folded=d.map(norm);return true}).catch(()=>{bodies=undefined;return false});
+const loadParts=async()=>{const m=await fetch('../search-parts.json').then(r=>{if(!r.ok)throw Error();return r.json()});const arrs=await Promise.all(m.files.map(f=>fetch('../'+f).then(r=>{if(!r.ok)throw Error();return r.json()})));return arrs.flat()};const ensureBodies=()=>bodies??=loadParts().then(d=>{raw=d;folded=d.map(norm);return true}).catch(()=>{bodies=undefined;return false});
 function select(message,full){
  const {q, scope,source,year,limit}=message, terms=termsFor(q), rows=[];let start=0;
  for(let ix=0;ix<data.items.length;ix++){
